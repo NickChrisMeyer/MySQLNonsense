@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MySQLNonsense"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Reminder App" Height="450" Width="800">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -20,7 +20,7 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Text="Task Title:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
+        <TextBlock Text="Reminder Title:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
         <TextBox x:Name="txtTitle" Grid.Row="0" Grid.Column="1" Margin="5"/>
 
         <TextBlock Text="Description:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
@@ -29,9 +29,9 @@
         <TextBlock Text="Reminder Date:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Margin="5"/>
         <DatePicker x:Name="dpReminder" Grid.Row="2" Grid.Column="1" Margin="5"/>
 
-        <Button Content="Save Task" Grid.Row="3" Grid.Column="1" Margin="5" Width="100" HorizontalAlignment="Right" Click="btnSave_Click"/>
+        <Button Content="Save Reminder" Grid.Row="3" Grid.Column="1" Margin="5" Width="100" HorizontalAlignment="Right" Click="btnSave_Click"/>
 
-        <ListBox x:Name="lstTasks" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="5"/>
+        <ListBox x:Name="lstReminders" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="5"/>
 
         <StackPanel Orientation="Horizontal" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Right">
             <Button Content="Refresh List" Margin="5" Width="100" Click="btnRefresh_Click"/>

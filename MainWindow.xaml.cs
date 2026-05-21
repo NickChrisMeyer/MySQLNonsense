@@ -22,12 +22,12 @@ namespace MySQLNonsense
         {
             InitializeComponent();
             _dbService = new DatabaseService();
-            LoadTasks();
+            LoadReminders();
         }
 
-        private void LoadTasks()
+        private void LoadReminders()
         {
-            lstTasks.ItemsSource = _dbService.GetAllTasks();
+            lstReminders.ItemsSource = _dbService.GetAllReminders();
         }
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
@@ -38,38 +38,38 @@ namespace MySQLNonsense
                 return;
             }
 
-            var newTask = new TaskItem
+            var newReminder = new Reminder
             {
                 Title = txtTitle.Text,
                 Description = txtDescription.Text,
                 ReminderDate = dpReminder.SelectedDate ?? DateTime.Now
             };
 
-            _dbService.AddTask(newTask);
+            _dbService.AddReminder(newReminder);
             
             // Clear inputs
             txtTitle.Clear();
             txtDescription.Clear();
             dpReminder.SelectedDate = null;
 
-            LoadTasks();
+            LoadReminders();
         }
 
         private void btnRefresh_Click(object sender, RoutedEventArgs e)
         {
-            LoadTasks();
+            LoadReminders();
         }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            if (lstTasks.SelectedItem is TaskItem selectedTask)
+            if (lstReminders.SelectedItem is Reminder selectedReminder)
             {
-                _dbService.DeleteTask(selectedTask.Id);
-                LoadTasks();
+                _dbService.DeleteReminder(selectedReminder.Id);
+                LoadReminders();
             }
             else
             {
-                MessageBox.Show("Please select a task to delete.");
+                MessageBox.Show("Please select a reminder to delete.");
             }
         }
     }

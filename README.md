@@ -1,9 +1,9 @@
-# MySQL Task Entry Tool Example
+# MySQL Reminder App Example
 
 This project is a super basic example of how to connect a C# WPF application to a MySQL database using the `MySql.Data` NuGet package.
 
 ## Features
-- Store Task Title, Description, and Reminder Date.
+- Store Reminder Title, Description, and Date.
 - Automatic table creation if it doesn't exist.
 - Basic CRUD (Create, Read, Delete) functionality.
 
@@ -21,7 +21,7 @@ This project is a super basic example of how to connect a C# WPF application to 
    ```sql
    CREATE DATABASE task_db;
    ```
-   *(The application is configured to create the `Tasks` table automatically.)*
+   *(The application is configured to create the `Reminders` table automatically.)*
 
 ### 2. Configure Connection String
 1. Open the project in Visual Studio.
@@ -39,12 +39,12 @@ dotnet add package MySql.Data
 ```
 
 ## How it works
-- **TaskItem.cs**: A simple model class representing our data structure.
+- **Reminder.cs**: A simple model class representing our data structure.
 - **DatabaseService.cs**: Contains the MySQL logic.
   - `InitializeDatabase()`: Creates the table if it doesn't exist.
-  - `GetAllTasks()`: Retrieves all records using a `SELECT` query.
-  - `AddTask()`: Uses parameterized queries (`@parameter`) to safely insert data and prevent SQL injection.
-  - `DeleteTask()`: Removes a record by its unique ID.
+  - `GetAllReminders()`: Retrieves all records using a `SELECT` query.
+  - `AddReminder()`: Uses parameterized queries (`@parameter`) to safely insert data and prevent SQL injection.
+  - `DeleteReminder()`: Removes a record by its unique ID.
 - **MainWindow.xaml/cs**: The user interface that binds buttons and text fields to the service methods.
 
 ## Common Issues

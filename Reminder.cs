@@ -2,7 +2,7 @@ using System;
 
 namespace MySQLNonsense
 {
-    public class TaskItem
+    public class Reminder
     {
         public int Id { get; set; }
         public string Title { get; set; } = string.Empty;

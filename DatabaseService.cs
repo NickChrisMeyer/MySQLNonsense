@@ -23,7 +23,7 @@ namespace MySQLNonsense
                 connection.Open();
 
                 string createTableQuery = @"
-                    CREATE TABLE IF NOT EXISTS Tasks (
+                    CREATE TABLE IF NOT EXISTS Reminders (
                         Id INT AUTO_INCREMENT PRIMARY KEY,
                         Title VARCHAR(255) NOT NULL,
                         Description TEXT,
@@ -40,21 +40,21 @@ namespace MySQLNonsense
             }
         }
 
-        public List<TaskItem> GetAllTasks()
+        public List<Reminder> GetAllReminders()
         {
-            var tasks = new List<TaskItem>();
+            var reminders = new List<Reminder>();
             try
             {
                 using var connection = new MySqlConnection(_connectionString);
                 connection.Open();
 
-                string query = "SELECT * FROM Tasks";
+                string query = "SELECT * FROM Reminders";
                 using var command = new MySqlCommand(query, connection);
                 using var reader = command.ExecuteReader();
 
                 while (reader.Read())
                 {
-                    tasks.Add(new TaskItem
+                    reminders.Add(new Reminder
                     {
                         Id = reader.GetInt32("Id"),
                         Title = reader.GetString("Title"),
@@ -65,41 +65,41 @@ namespace MySQLNonsense
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error fetching tasks: {ex.Message}");
+                Console.WriteLine($"Error fetching reminders: {ex.Message}");
             }
-            return tasks;
+            return reminders;
         }
 
-        public void AddTask(TaskItem task)
+        public void AddReminder(Reminder reminder)
         {
             try
             {
                 using var connection = new MySqlConnection(_connectionString);
                 connection.Open();
 
-                string query = "INSERT INTO Tasks (Title, Description, ReminderDate) " +
+                string query = "INSERT INTO Reminders (Title, Description, ReminderDate) " +
                                 "VALUES (@title, @description, @date)";
                 using var command = new MySqlCommand(query, connection);
-                command.Parameters.AddWithValue("@title", task.Title);
-                command.Parameters.AddWithValue("@description", task.Description);
-                command.Parameters.AddWithValue("@date", task.ReminderDate);
+                command.Parameters.AddWithValue("@title", reminder.Title);
+                command.Parameters.AddWithValue("@description", reminder.Description);
+                command.Parameters.AddWithValue("@date", reminder.ReminderDate);
 
                 command.ExecuteNonQuery();
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error adding task: {ex.Message}");
+                Console.WriteLine($"Error adding reminder: {ex.Message}");
             }
         }
 
-        public void DeleteTask(int id)
+        public void DeleteReminder(int id)
         {
             try
             {
                 using var connection = new MySqlConnection(_connectionString);
                 connection.Open();
 
-                string query = "DELETE FROM Tasks WHERE Id = @id";
+                string query = "DELETE FROM Reminders WHERE Id = @id";
                 using var command = new MySqlCommand(query, connection);
                 command.Parameters.AddWithValue("@id", id);
 
@@ -107,7 +107,7 @@ namespace MySQLNonsense
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error deleting task: {ex.Message}");
+                Console.WriteLine($"Error deleting reminder: {ex.Message}");
             }
         }
     }
